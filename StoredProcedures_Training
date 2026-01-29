@@ -1,0 +1,93 @@
+create database EmployeeDB2;
+
+CREATE TABLE Employees (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Name VARCHAR(50),
+    Department VARCHAR(50),
+    Salary INT,
+    JoinDate DATE
+);
+
+INSERT INTO Employees (Name, Department, Salary, JoinDate)
+VALUES 
+('Rahul', 'IT', 50000, '2023-01-10'),
+('Amit', 'HR', 40000, '2022-06-15'),
+('Neha', 'IT', 60000, '2021-03-20'),
+('Pooja', 'Finance', 55000, '2023-07-01');
+
+USE EmployeeDB2;
+
+select * from Employees;
+
+--1.add employee
+CREATE PROCEDURE usp_AddEmployee
+    @Name VARCHAR(50),
+    @Department VARCHAR(50),
+    @Salary INT,
+    @JoinDate DATE
+AS
+BEGIN
+    INSERT INTO Employees (Name, Department, Salary, JoinDate)
+    VALUES (@Name, @Department, @Salary, @JoinDate);
+END;
+
+EXEC usp_AddEmployee 'Anuj', 'HR', 45000, '2022-06-30';-- parameters after procedure name
+
+--2. read/get all employees
+Create procedure getAllEmp
+as
+begin
+select * from Employees;
+end;
+
+exec getAllEmp;
+
+--get all employees department wise
+Create procedure getAllEmpbyDept
+@Department varchar(50) -- parameter is dept
+as 
+begin
+select * from Employees
+where Department = @Department;
+end;
+
+exec getAllEmpbyDept "IT"; -- parameter ism dept mention dept name that employee do you want
+exec getAllEmpbyDept "HR";
+
+--3.update employee
+create procedure updateEmp
+  @Id INT,
+  @Salary INT
+AS
+BEGIN
+    UPDATE Employees
+    SET Salary = @Salary
+    WHERE Id = @Id;
+END;
+
+exec updateEmp 2,60000;
+
+--4. Delete employees
+create procedure deleteEmp
+@Id int
+as
+Begin
+Delete 
+from employees 
+where Id = @Id;
+end;
+
+exec deleteEmp 4;
+
+/* VIEW :  A View in SQL Server is a virtual table created using a SELECT query.
+It does not store data itself; it shows data from one or more tables.
+
+FEATURES : Simplifies queries,security,reusuability,data abstraction,better readability
+*/
+create view viewEmp
+as 
+select name,salary,department
+from employees;
+
+select * from viewEmp;
+
